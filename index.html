@@ -3772,8 +3772,11 @@ window.__DIVE_DATA__ = {
       state.bags.map(function (b) { return '<option value="' + b.id + '"' + (g.bagId === b.id ? ' selected' : '') + '>' + escapeHtml(bagName(b)) + '</option>'; }).join('');
     var buddyOpts = '<option value="">' + escapeHtml(t('unclaimed')) + '</option>' +
       state.buddies.map(function (b) { return '<option value="' + escapeHtml(b) + '"' + (g.claimedBy === b ? ' selected' : '') + '>' + escapeHtml(buddyName(b)) + '</option>'; }).join('');
-    var buyHref = 'https://www.amazon.com/s?k=' + encodeURIComponent('scuba ' + gearLabel(g)) +
-      (state.affiliate.amazon ? '&tag=' + encodeURIComponent(state.affiliate.amazon) : '');
+    var affAmz = (state.affiliate.amazon || '').trim();
+    var buyHref = /^https?:\/\//i.test(affAmz)
+      ? affAmz
+      : ('https://www.amazon.com/s?k=' + encodeURIComponent('scuba ' + gearLabel(g)) +
+        (affAmz ? '&tag=' + encodeURIComponent(affAmz) : ''));
 
     return '<div draggable="true" data-gear-id="' + g.id + '" class="glass-subtle rounded-xl p-2 cursor-grab active:cursor-grabbing hover:border-cyan-400/40 transition ' + (g.rented ? 'opacity-55' : '') + '">' +
       '<div class="flex items-start justify-between gap-2">' +
@@ -3924,6 +3927,8 @@ window.__DIVE_DATA__ = {
   function prepLink(kind) {
     var spot = getCurrentSpot();
     var a = state.affiliate;
+    var raw = (a[kind] || '').trim();
+    if (/^https?:\/\//i.test(raw)) return raw;
     var ref = function (v) { return v ? 'ref=' + encodeURIComponent(v) : ''; };
     if (kind === 'liveaboard') {
       return 'https://www.liveaboard.com/search?q=' + encodeURIComponent(spot.name) + (a.liveaboard ? '&' + ref(a.liveaboard) : '');
