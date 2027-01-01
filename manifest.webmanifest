@@ -1,0 +1,29 @@
+{
+  "id": "./",
+  "name": "DivePack Studio",
+  "short_name": "DivePack",
+  "description": "Trip-first dive planner with gear prep, dive log, offline OCR, nearby sites, squads and optional cloud sync.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#050b14",
+  "theme_color": "#050b14",
+  "categories": ["travel", "lifestyle", "utilities"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ],
+  "screenshots": [
+    {"src": "screenshots/01-next-dive.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "My next dive dashboard"},
+    {"src": "screenshots/02-trip-plan.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Trip plan with sea conditions and NDL reference"}
+  ],
+  "shortcuts": [
+    {"name": "Dive Log", "short_name": "Log", "url": "./#tab=divelog", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "My next dive", "short_name": "Next dive", "url": "./#tab=home", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]}
+  ],
+  "prefer_related_applications": false
+}
