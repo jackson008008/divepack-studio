@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05101c">
+<title>Get DivePack Studio — plan, pack and log your next dive</title>
+<meta name="description" content="DivePack Studio plans your next dive trip, coordinates gear with buddies and dive shops, and keeps a private on-device dive log with offline OCR.">
+<style>
+  :root { color-scheme: dark; --bg:#05101c; --panel:#0c1b2c; --line:rgba(103,232,249,.18); --cyan:#67e8f9; --teal:#5eead4; --text:#e6f2f8; --muted:#93a9bb; --gold:#fbbf24; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",sans-serif; background:
+    radial-gradient(900px 500px at 12% -10%, rgba(34,211,238,.18), transparent 60%),
+    radial-gradient(700px 500px at 100% 20%, rgba(45,212,191,.10), transparent 65%), var(--bg); line-height:1.55; }
+  a { color:inherit; }
+  .wrap { max-width:980px; margin:0 auto; padding:28px 20px 48px; }
+  .brand { display:flex; align-items:center; gap:14px; margin-bottom:34px; }
+  .brand img { width:64px; height:64px; border-radius:50%; }
+  .brand strong { display:block; font-size:20px; letter-spacing:-.02em; }
+  .brand span { display:block; color:var(--muted); font-size:13px; }
+  .hero { padding:36px; border:1px solid var(--line); border-radius:28px; background:linear-gradient(145deg, rgba(13,34,54,.92), rgba(6,18,32,.94)); box-shadow:0 24px 80px rgba(0,0,0,.35); margin-bottom:22px; }
+  .eyebrow { color:var(--teal); text-transform:uppercase; letter-spacing:.2em; font-size:12px; font-weight:800; }
+  h1 { margin:10px 0 12px; font-size:clamp(34px, 6vw, 58px); line-height:1.04; letter-spacing:-.035em; max-width:760px; }
+  .lede { color:#b6c9d8; font-size:clamp(16px,2.2vw,20px); max-width:680px; margin:0 0 26px; }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
+  .btn { display:inline-flex; flex-direction:column; align-items:flex-start; justify-content:center; min-height:48px; padding:11px 18px; border-radius:14px; text-decoration:none; font-weight:800; font-size:14px; border:1px solid transparent; transition:transform .15s ease, background .15s ease; }
+  .btn:hover { transform:translateY(-1px); }
+  .btn small { font-weight:600; font-size:11px; opacity:.78; margin-top:2px; }
+  .primary { color:#031019; background:linear-gradient(135deg,#22d3ee,#2dd4bf); }
+  .secondary { color:#cffafe; background:rgba(34,211,238,.10); border-color:rgba(103,232,249,.4); }
+  .ghost { color:#cbd5e1; background:rgba(15,28,45,.8); border-color:rgba(148,163,184,.25); }
+  .note { color:var(--muted); font-size:12px; margin:0; max-width:720px; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:22px 0; }
+  .card { padding:20px; border:1px solid rgba(148,163,184,.16); border-radius:20px; background:rgba(12,27,44,.74); }
+  .card h2 { margin:0 0 8px; font-size:16px; letter-spacing:-.01em; }
+  .card p { margin:0; color:var(--muted); font-size:13px; }
+  .num { display:inline-flex; width:28px; height:28px; align-items:center; justify-content:center; border-radius:9px; background:rgba(45,212,191,.14); color:var(--teal); font-weight:800; font-size:13px; margin-bottom:12px; }
+  .platforms { border:1px solid rgba(148,163,184,.16); border-radius:20px; padding:20px; background:rgba(9,22,38,.62); margin:22px 0; }
+  .platforms h2 { margin:0 0 12px; font-size:16px; }
+  .platform { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:baseline; padding:11px 0; border-top:1px solid rgba(148,163,184,.12); font-size:13px; }
+  .platform:first-of-type { border-top:0; padding-top:0; }
+  .platform b { min-width:150px; }
+  .platform span { color:var(--muted); }
+  .tag { display:inline-block; padding:2px 8px; border-radius:999px; font-size:10px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; background:rgba(45,212,191,.14); color:var(--teal); border:1px solid rgba(94,234,212,.25); }
+  .tag.soon { background:rgba(251,191,36,.10); color:#fde68a; border-color:rgba(251,191,36,.25); }
+  footer { margin-top:28px; color:#6f8799; font-size:12px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+  footer a { color:#a5b4c4; }
+  @media (max-width:760px) { .grid { grid-template-columns:1fr; } .hero { padding:24px; } .wrap { padding:20px 16px 40px; } .brand img { width:54px; height:54px; } .brand { margin-bottom:24px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <img src="logo-circle.png" alt="DivePack Studio logo">
+    <div><strong>DivePack Studio</strong><span>Plan it. Pack it. Dive it.</span></div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Your next dive starts here</div>
+      <h1>Plan the trip. Pack right. Log the dive.</h1>
+      <p class="lede">DivePack Studio keeps your next dive in one place: sea conditions and gear guidance, a packing checklist, buddy and dive-shop collaboration, and a private dive log with offline dive-computer OCR.</p>
+      <div class="actions">
+        <a id="web-btn" class="btn primary" href="../">
+          Open the web app
+          <small>Works in your browser — no account required</small>
+        </a>
+        <a id="apk-btn" class="btn secondary" href="https://divepack-api.47.250.154.141.sslip.io/download/divepack-studio-1.3.0-release.apk">
+          Download Android APK
+          <small>Version 1.3.0 · signed by SOUL STUDIO</small>
+        </a>
+      </div>
+      <p class="note">The Android APK is available directly here while the AppGallery and Google Play listings are being prepared. On iPhone or iPad, use the web app for now; a native iOS build is planned. App store links will replace the direct APK button once approved.</p>
+    </section>
+
+    <section class="grid" aria-label="What DivePack Studio does">
+      <article class="card">
+        <div class="num">01</div>
+        <h2>Your next dive</h2>
+        <p>Pick a site, date and depth. See sea-state guidance, your ready-to-pack gear and the latest safe ascent reference — clearly labelled as a planning reference, not a dive computer.</p>
+      </article>
+      <article class="card">
+        <div class="num">02</div>
+        <h2>Buddies &amp; dive shops</h2>
+        <p>Share a plan link, create an online squad, or import a dive-shop checklist. Offline sharing still works without an account.</p>
+      </article>
+      <article class="card">
+        <div class="num">03</div>
+        <h2>Private dive log</h2>
+        <p>Photograph your dive computer to read depth, time, temperature and pressure. Logs, photos and OCR text stay on your device.</p>
+      </article>
+    </section>
+
+    <section class="platforms" aria-label="Available platforms">
+      <h2>Where to use it</h2>
+      <div class="platform"><b>Android <span class="tag">APK available</span></b><span>Download the signed APK above. AppGallery and Google Play listings are coming soon.</span></div>
+      <div class="platform"><b>Browser / PWA <span class="tag">Available now</span></b><span>Open the web app on any modern phone or computer. No install required.</span></div>
+      <div class="platform"><b>iPhone / iPad <span class="tag soon">Web now</span></b><span>Use the web app today. A native iOS version is planned.</span></div>
+    </section>
+
+    <p class="note">Sea conditions are forecasts or seasonal baselines, not on-site measurements. Diving involves risk: always follow your training, your dive computer, your instructor and the local operator. The no-decompression and sea-state values in DivePack Studio are planning references only.</p>
+  </main>
+
+  <footer>
+    <span>© DivePack Studio · SOUL STUDIO</span>
+    <span><a href="https://jackson008008.github.io/privacy/privacy/divepack-studio/">App privacy</a> · <a href="https://jackson008008.github.io/privacy/privacy/divepack-studio/web/">Website privacy</a></span>
+  </footer>
+</div>
+<script>
+(function () {
+  var ua = navigator.userAgent || '';
+  var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var btn = document.getElementById('web-btn');
+  if (btn && ios) {
+    btn.className = 'btn primary';
+    btn.querySelector('small').textContent = 'Works in Safari — native iOS app planned';
+  }
+})();
+</script>
+</body>
+</html>
