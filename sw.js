@@ -1,5 +1,5 @@
 /* DivePack Studio PWA service worker — versioned app shell, network-first pages. */
-const CACHE = 'divepack-app-v1.6.0';
+const CACHE = 'divepack-app-v1.7.0';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
