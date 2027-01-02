@@ -4977,7 +4977,14 @@ window.DIVE_CERT_AGENCIES = [
   // layout does not move "ft"/"kt"/"kg" in front of the number.
   function ltrUnit(s) { return '\u2066' + s + '\u2069'; }
   function fmtTemp(c) { return ltrUnit(state.unit === 'imperial' ? ((c * 9 / 5 + 32).toFixed(1) + '°F') : (Number(c).toFixed(1) + '°C')); }
-  function fmtWeight(kg) { return ltrUnit(state.unit === 'imperial' ? ((kg * 2.20462).toFixed(1) + ' lbs') : (Number(kg).toFixed(1) + ' kg')); }
+  function fmtWeight(kg) {
+    var n = Number(kg) || 0;
+    if (state.unit === 'imperial') {
+      var lbs = n * 2.20462;
+      return ltrUnit((lbs > 0 && lbs < 0.1 ? lbs.toFixed(2) : lbs.toFixed(1)) + ' lbs');
+    }
+    return ltrUnit((n > 0 && n < 0.1 ? n.toFixed(2) : n.toFixed(1)) + ' kg');
+  }
   function fmtWave(m) { return ltrUnit(state.unit === 'imperial' ? ((m * 3.28084).toFixed(1) + ' ft') : (Number(m).toFixed(1) + ' m')); }
   function fmtCur(ms) { return ltrUnit(state.unit === 'imperial' ? ((ms * 1.94384).toFixed(1) + ' kt') : (Number(ms).toFixed(1) + ' m/s')); }
 
