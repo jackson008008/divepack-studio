@@ -19,7 +19,7 @@
   ],
   "screenshots": [
     {"src": "screenshots/01-next-dive.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "My next dive dashboard"},
-    {"src": "screenshots/02-trip-plan.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Trip plan with sea conditions and NDL reference"}
+    {"src": "screenshots/02-trip-plan.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Trip plan with sea conditions and earliest flight time"}
   ],
   "shortcuts": [
     {"name": "Dive Log", "short_name": "Log", "url": "./#tab=divelog", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]},
