@@ -2,7 +2,7 @@
   "id": "./",
   "name": "DivePack Studio",
   "short_name": "DivePack",
-  "description": "Trip-first dive planner with gear prep, dive log, offline OCR, nearby sites, squads and optional cloud sync.",
+  "description": "Trip-first dive planner with gear prep, offline OCR with a 7-day Pro trial, nearby sites, collapsible squads and optional cloud sync.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "./",
